@@ -7,7 +7,8 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { WaitlistForm } from "@/components/WaitlistForm";
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 import { track } from "@/lib/track";
-import bracelet from "@/assets/safety-bracelet-male-female.png.asset.json";
+import productVideo from "@/assets/survelans-product-video.mp4.asset.json";
+import productVideoPoster from "@/assets/survelans-product-poster.jpg.asset.json";
 import demoVideo from "@/assets/survelans-sos-demo-loop.mp4.asset.json";
 import appScreenshot from "@/assets/app-screenshot-cutout.png";
 import camera from "@/assets/camera.jpg";
@@ -215,7 +216,19 @@ function Home() {
           <Eyebrow>Our Product</Eyebrow>
           <div className="grid lg:grid-cols-5 gap-10 items-start">
             <div className="lg:col-span-3 relative rounded-2xl overflow-hidden border border-border bg-secondary">
-              <img src={bracelet.url} alt="Survelans safety bracelets, a men's style and a women's style" className="w-full h-auto object-contain p-6 md:p-10" width={642} height={191} loading="lazy" />
+              <video
+                src={productVideo.url}
+                poster={productVideoPoster.url}
+                aria-label="Survelans safety bracelet video. Hover or click to play."
+                className="block aspect-video w-full bg-black object-contain"
+                muted
+                playsInline
+                preload="none"
+                tabIndex={0}
+                onMouseEnter={(event) => void event.currentTarget.play().catch(() => undefined)}
+                onClick={(event) => void event.currentTarget.play().catch(() => undefined)}
+                onFocus={(event) => void event.currentTarget.play().catch(() => undefined)}
+              />
             </div>
             <div className="lg:col-span-2">
               <h2 className="text-4xl md:text-5xl mb-4">The Survelans Safety Bracelet</h2>
